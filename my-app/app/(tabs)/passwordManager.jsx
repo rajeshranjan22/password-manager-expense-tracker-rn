@@ -26,10 +26,6 @@ export default function PasswordManager() {
 
   const [copied, setCopied] = useState(false);
 
-  /* -------------------------------------------------- */
-  /* Helpers */
-  /* -------------------------------------------------- */
-
   // Generate SAFE key (only allowed chars)
   const generateId = () => `pwd_${Date.now()}`;
 
@@ -41,9 +37,6 @@ export default function PasswordManager() {
     setEditId(null);
   };
 
-  /* -------------------------------------------------- */
-  /* Save Password (OS-level encrypted) */
-  /* -------------------------------------------------- */
   const savePassword = async () => {
     if (!website || !username || !password) {
       Alert.alert("Error", "Please fill all fields");
@@ -65,9 +58,6 @@ export default function PasswordManager() {
     resetForm();
   };
 
-  /* -------------------------------------------------- */
-  /* Edit Password */
-  /* -------------------------------------------------- */
   const editPassword = async (item) => {
     const stored = await SecureStore.getItemAsync(item.id);
     if (!stored) return;
@@ -82,17 +72,11 @@ export default function PasswordManager() {
     setEditId(item.id);
   };
 
-  /* -------------------------------------------------- */
-  /* Delete Password */
-  /* -------------------------------------------------- */
   const deletePassword = async (id) => {
     await SecureStore.deleteItemAsync(id);
     setPasswords(passwords.filter((item) => item.id !== id));
   };
 
-  /* -------------------------------------------------- */
-  /* Copy Password */
-  /* -------------------------------------------------- */
   const copyPassword = async (id) => {
     const stored = await SecureStore.getItemAsync(id);
     if (!stored) return;
@@ -104,18 +88,12 @@ export default function PasswordManager() {
     setTimeout(() => setCopied(false), 1500);
   };
 
-  /* -------------------------------------------------- */
-  /* Filter */
-  /* -------------------------------------------------- */
   const filteredPasswords = passwords.filter(
     (item) =>
       item.website.toLowerCase().includes(searchText.toLowerCase()) ||
       item.username.toLowerCase().includes(searchText.toLowerCase()),
   );
 
-  /* -------------------------------------------------- */
-  /* UI */
-  /* -------------------------------------------------- */
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.heading}>Password Manager</Text>
@@ -192,9 +170,6 @@ export default function PasswordManager() {
   );
 }
 
-/* -------------------------------------------------- */
-/* Styles */
-/* -------------------------------------------------- */
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, backgroundColor: "gray" },
   heading: {

@@ -28,11 +28,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="location"
         options={{
-          title: "Explore",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
+          title: "Location",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="location" size={size ?? 24} color={color} />
           ),
         }}
       />
@@ -51,6 +51,24 @@ export default function TabLayout() {
           title: "Expense",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="wallet" size={size ?? 28} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="camera"
+        options={{
+          title: "Camera",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="camera" size={size ?? 24} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="biometrics"
+        options={{
+          title: "Biometrics",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="finger-print" size={size ?? 24} color={color} />
           ),
         }}
       />
